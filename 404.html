@@ -36,12 +36,13 @@
   <div class="card">
     <h2>Uygulamaya yönlendiriliyorsunuz...</h2>
     <p id="status">Lütfen bekleyin...</p>
-    <a id="link" href="https://play.google.com/store/apps/developer?id=Nustware">Google Play'de aç</a>
+    <a id="link" href="https://play.google.com/store/apps/details?id=com.nustware.ultrablocks.game">Google Play'de aç</a>
   </div>
 
   <script>
     const uygulamalar = {
       "ultrablocks":   { packageName: "com.nustware.ultrablocks.game", scheme: "ultrablocks://" },
+      "block-blast-puzzle-ultra": { packageName: "com.nustware.ultrablocks.game", scheme: "ultrablocks://" },
       "performans":    { packageName: "com.nustware.performans", scheme: "performans://" },
       "pdf":           { packageName: "com.free.pdf", scheme: "pdf://" },
       "gununsozu":     { packageName: "com.gunun.sozu", scheme: "gununsozu://" },
@@ -51,7 +52,7 @@
       "islamiduvar":   { packageName: "com.samiaksoy.islamiduvar", scheme: "islamiduvar://" }
     };
 
-    const path = (location.pathname || "/").replace(/^\/+|\/+$/g, "").toLowerCase();
+    const path = (location.pathname || "/").replace(/^\/+|\/+$\/g, "").toLowerCase();
     const app = uygulamalar[path] || null;
     const playStoreUrl = app
       ? "https://play.google.com/store/apps/details?id=" + app.packageName
@@ -91,7 +92,6 @@
     if (app) {
       const appUrl = app.scheme + "";
 
-      // Uygulama yüklü ise aç; açıldığında fallback'i durdur.
       try {
         window.location.href = appUrl;
       } catch (error) {
